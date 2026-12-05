@@ -1,67 +1,4 @@
 // ========================================
-// Global theme management
-// ========================================
-(function () {
-    'use strict';
-
-    var storageKey = 'perfect-page-theme';
-
-    function getPreferredTheme() {
-        var savedTheme = localStorage.getItem(storageKey);
-        if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-
-    function applyTheme(mode, persist) {
-        var isDark = mode === 'dark';
-        document.body.classList.toggle('dark-mode', isDark);
-        document.documentElement.classList.toggle('dark', isDark);
-        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-
-        var themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.setAttribute('content', isDark ? '#091520' : '#0A1628');
-
-        document.querySelectorAll('.theme-toggle').forEach(function (button) {
-            button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-            button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-            button.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-        });
-
-        if (persist) localStorage.setItem(storageKey, mode);
-    }
-
-    function ensureToggle(container) {
-        if (container.querySelector('.theme-toggle')) return;
-        var button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'theme-toggle';
-        button.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i>';
-        var hamburger = container.querySelector('.hamburger');
-        if (hamburger) container.insertBefore(button, hamburger);
-        else container.appendChild(button);
-    }
-
-    document.querySelectorAll('.nav-actions').forEach(ensureToggle);
-    applyTheme(getPreferredTheme(), false);
-
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.nav-actions').forEach(ensureToggle);
-        applyTheme(getPreferredTheme(), false);
-    });
-
-    document.addEventListener('click', function (event) {
-        var button = event.target.closest('.theme-toggle');
-        if (!button) return;
-        var next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
-        applyTheme(next, true);
-    });
-
-    window.addEventListener('storage', function (event) {
-        if (event.key === storageKey) applyTheme(getPreferredTheme(), false);
-    });
-})();
-
-// ========================================
 // PERFECT PAGE FREIGHT - COMPLETE JAVASCRIPT
 // ========================================
 
@@ -743,7 +680,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 10. CONSOLE BRANDING
     // ========================================
     
-    console.log('%c Perfect Page Freight Logistics ', 'background: #0A1628; color: #60A5FA; font-size: 18px; font-weight: bold; padding: 10px 20px; border-radius: 4px;');
+    console.log('%c Perfect Page Freight Logistics ', 'background: #102A43; color: #5EEAD4; font-size: 18px; font-weight: bold; padding: 10px 20px; border-radius: 4px;');
     console.log('%c Reliable Freight Forwarder | Your Success Our Priority ', 'color: #1F2937; font-size: 14px;');
     console.log('Email: Bernard.dodoo@yahoo.com | perfectpagefreightlogistics@gmail.com | Phone: +233 24 535 9395');
     
