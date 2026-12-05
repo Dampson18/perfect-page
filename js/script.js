@@ -65,43 +65,6 @@
 // PERFECT PAGE FREIGHT - COMPLETE JAVASCRIPT
 // ========================================
 
-// ========================================
-// 0. PREMIUM LOADER WITH MOTTO
-// ========================================
-
-(function() {
-    'use strict';
-    
-    // Wait for everything to load
-    window.addEventListener('load', function() {
-        const loader = document.getElementById('loader');
-        
-        if (loader) {
-            // Add a small delay for a smoother experience
-            setTimeout(function() {
-                loader.classList.add('fade-out');
-                
-                // Remove loader from DOM after animation
-                setTimeout(function() {
-                    loader.style.display = 'none';
-                }, 800);
-            }, 800); // Minimum display time: 800ms
-        }
-    });
-    
-    // Fallback: Hide loader after 5 seconds if something breaks
-    setTimeout(function() {
-        const loader = document.getElementById('loader');
-        if (loader && !loader.classList.contains('fade-out')) {
-            loader.classList.add('fade-out');
-            setTimeout(function() {
-                loader.style.display = 'none';
-            }, 800);
-        }
-    }, 5000);
-    
-})();
-
 document.addEventListener('DOMContentLoaded', function() {
     
     'use strict';
@@ -112,6 +75,31 @@ document.addEventListener('DOMContentLoaded', function() {
         favicon.type = 'image/x-icon';
         favicon.href = 'images/perfect-page-logo.ico';
         document.head.appendChild(favicon);
+    }
+
+    const hasLocalBusinessSchema = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).some((schema) => {
+        try {
+            const data = JSON.parse(schema.textContent);
+            const types = Array.isArray(data['@type']) ? data['@type'] : [data['@type']];
+            return types.some((type) => type === 'LocalBusiness' || type === 'LogisticsBusiness');
+        } catch (error) {
+            return false;
+        }
+    });
+    if (!hasLocalBusinessSchema) {
+        const businessSchema = document.createElement('script');
+        businessSchema.type = 'application/ld+json';
+        businessSchema.textContent = JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'LogisticsBusiness',
+            name: 'Perfect Page Freight Logistics',
+            url: 'https://www.perfectpagefreight.com/',
+            telephone: '+233245359395',
+            email: 'info@perfectpagefreight.com',
+            address: { '@type': 'PostalAddress', addressLocality: 'Accra', addressCountry: 'GH' },
+            areaServed: [{ '@type': 'Country', name: 'Ghana' }, { '@type': 'Place', name: 'West Africa' }]
+        });
+        document.head.appendChild(businessSchema);
     }
 
     // Replace the placeholder with the real GA4 measurement ID when ready.
@@ -137,107 +125,48 @@ document.addEventListener('DOMContentLoaded', function() {
     const trackingResult = document.getElementById('trackingResult');
 
     if (trackingForm && trackingInput && trackingResult) {
-        const shipments = {
-            'PPF-2026-001': {
-                reference: 'PPF-2026-001',
-                status: 'In transit',
-                statusClass: 'status-transit',
-                route: 'Shanghai, China to Tema, Ghana',
-                mode: 'Sea freight',
-                eta: '18 October 2026',
-                updated: '14 September 2026, 09:40 GMT',
-                progress: 68,
-                milestones: [
-                    ['Booking confirmed', '22 August 2026', 'complete'],
-                    ['Cargo received at origin', '25 August 2026', 'complete'],
-                    ['Vessel departed Shanghai', '29 August 2026', 'complete'],
-                    ['In transit to Tema', '14 September 2026', 'current'],
-                    ['Customs clearance and delivery', 'Expected 18 October 2026', 'upcoming']
-                ]
-            },
-            'PPF-2026-002': {
-                reference: 'PPF-2026-002',
-                status: 'Ready for delivery',
-                statusClass: 'status-ready',
-                route: 'Accra to Kumasi, Ghana',
-                mode: 'Land transport',
-                eta: '16 September 2026',
-                updated: '14 September 2026, 11:15 GMT',
-                progress: 88,
-                milestones: [
-                    ['Booking confirmed', '11 September 2026', 'complete'],
-                    ['Cargo collected in Accra', '12 September 2026', 'complete'],
-                    ['Loaded for regional dispatch', '13 September 2026', 'complete'],
-                    ['Ready for delivery', '14 September 2026', 'current'],
-                    ['Delivered to consignee', 'Expected 16 September 2026', 'upcoming']
-                ]
-            }
-        };
-
-        const whatsappUrl = (reference) => `https://wa.me/233245359395?text=${encodeURIComponent(`Hi Perfect Page Freight, please help me track shipment ${reference}.`)}`;
-
-        function showTrackingMessage(message, type) {
-            trackingMessage.textContent = message;
-            trackingMessage.className = `tracking-message ${type || ''}`;
-        }
-
-        function renderShipment(shipment) {
-            trackingResult.hidden = false;
-            trackingResult.innerHTML = `
-                <div class="tracking-result-header">
-                    <div>
-                        <span class="tracking-result-label">Shipment reference</span>
-                        <h3>${shipment.reference}</h3>
-                    </div>
-                    <span class="tracking-status ${shipment.statusClass}"><span></span>${shipment.status}</span>
-                </div>
-                <div class="tracking-summary">
-                    <div><span>Route</span><strong>${shipment.route}</strong></div>
-                    <div><span>Service</span><strong>${shipment.mode}</strong></div>
-                    <div><span>Estimated arrival</span><strong>${shipment.eta}</strong></div>
-                    <div><span>Last updated</span><strong>${shipment.updated}</strong></div>
-                </div>
-                <div class="tracking-progress-wrap">
-                    <div class="tracking-progress-label"><span>Shipment progress</span><strong>${shipment.progress}%</strong></div>
-                    <div class="tracking-progress"><span style="width: ${shipment.progress}%"></span></div>
-                </div>
-                <div class="tracking-timeline">
-                    ${shipment.milestones.map(([label, date, state]) => `
-                        <div class="tracking-milestone ${state}">
-                            <span class="milestone-dot"><i class="fas ${state === 'complete' ? 'fa-check' : state === 'current' ? 'fa-location-dot' : 'fa-clock'}"></i></span>
-                            <div><strong>${label}</strong><small>${date}</small></div>
-                        </div>
-                    `).join('')}
-                </div>
-                <div class="tracking-result-actions">
-                    <button type="button" class="btn btn-secondary" data-copy-reference="${shipment.reference}"><i class="fas fa-copy"></i> Copy reference</button>
-                    <a class="btn btn-primary" href="${whatsappUrl(shipment.reference)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Ask dispatch</a>
-                </div>
-            `;
-            showTrackingMessage('Shipment record found. Status is based on the latest available update.', 'success');
-        }
+        const whatsappUrl = (reference) => `https://wa.me/233245359395?text=${encodeURIComponent(`Hi Perfect Page Freight, please confirm the latest status for reference ${reference}.`)}`;
+        const milestones = ['Booked', 'In Transit', 'At Port', 'Customs Cleared', 'Delivered'];
 
         function lookupShipment(reference) {
             const normalizedReference = reference.trim().toUpperCase();
-            if (!normalizedReference) {
+            if (!/^[A-Z0-9][A-Z0-9./-]{4,34}$/.test(normalizedReference)) {
                 trackingResult.hidden = true;
-                showTrackingMessage('Enter a shipment reference to check its status.', 'error');
+                trackingMessage.textContent = 'Enter a valid container, Bill of Lading, Air Waybill, or booking reference (5–35 letters/numbers).';
+                trackingMessage.className = 'tracking-message error';
                 trackingInput.focus();
                 return;
             }
 
             trackingInput.value = normalizedReference;
-            const shipment = shipments[normalizedReference];
-            if (shipment) {
-                renderShipment(shipment);
-                const url = new URL(window.location.href);
-                url.searchParams.set('reference', normalizedReference);
-                window.history.replaceState({}, '', url);
-            } else {
-                trackingResult.hidden = true;
-                showTrackingMessage('We could not find a public record for that reference. Contact dispatch for a live update.', 'error');
-                trackingMessage.insertAdjacentHTML('beforeend', ` <a href="${whatsappUrl(normalizedReference)}" target="_blank" rel="noopener">Message dispatch on WhatsApp</a>`);
-            }
+            trackingResult.hidden = false;
+            trackingResult.replaceChildren();
+
+            const heading = document.createElement('h3');
+            heading.textContent = `Reference: ${normalizedReference}`;
+            const notice = document.createElement('p');
+            notice.textContent = 'No live carrier or company shipment database is connected to this website yet. These milestones are shown as checkpoints only; dispatch must confirm the actual shipment status.';
+            const timeline = document.createElement('ol');
+            timeline.className = 'tracking-timeline tracking-checkpoints';
+            milestones.forEach((label) => {
+                const item = document.createElement('li');
+                item.className = 'tracking-milestone upcoming';
+                item.textContent = `${label} — awaiting confirmation`;
+                timeline.appendChild(item);
+            });
+            const escalation = document.createElement('a');
+            escalation.className = 'btn btn-primary';
+            escalation.href = whatsappUrl(normalizedReference);
+            escalation.target = '_blank';
+            escalation.rel = 'noopener noreferrer';
+            escalation.textContent = 'Send reference to dispatch on WhatsApp';
+            trackingResult.append(heading, notice, timeline, escalation);
+
+            trackingMessage.textContent = 'Reference captured. Contact dispatch for verified milestones.';
+            trackingMessage.className = 'tracking-message success';
+            const url = new URL(window.location.href);
+            url.searchParams.set('reference', normalizedReference);
+            window.history.replaceState({}, '', url);
         }
 
         trackingForm.addEventListener('submit', (event) => {
@@ -245,23 +174,100 @@ document.addEventListener('DOMContentLoaded', function() {
             lookupShipment(trackingInput.value);
         });
 
-        document.querySelectorAll('[data-tracking-demo]').forEach((button) => {
-            button.addEventListener('click', () => lookupShipment(button.dataset.trackingDemo));
-        });
-
-        trackingResult.addEventListener('click', async (event) => {
-            const copyButton = event.target.closest('[data-copy-reference]');
-            if (!copyButton) return;
-            try {
-                await navigator.clipboard.writeText(copyButton.dataset.copyReference);
-                copyButton.innerHTML = '<i class="fas fa-check"></i> Copied';
-            } catch (error) {
-                showTrackingMessage('Copy was not available. Select the reference manually.', 'error');
-            }
-        });
-
         const initialReference = new URLSearchParams(window.location.search).get('reference');
         if (initialReference) lookupShipment(initialReference);
+    }
+
+    // ========================================
+    // CBM / CHARGEABLE WEIGHT CALCULATOR
+    // ========================================
+
+    const freightCalculator = document.getElementById('freightCalculator');
+    if (freightCalculator) {
+        freightCalculator.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!freightCalculator.reportValidity()) return;
+            const values = new FormData(freightCalculator);
+            const length = Number(values.get('length'));
+            const width = Number(values.get('width'));
+            const height = Number(values.get('height'));
+            const quantity = Number(values.get('quantity'));
+            const actualWeight = Number(values.get('weight'));
+            const cbm = (length * width * height * quantity) / 1000000;
+            const volumetricWeight = (length * width * height * quantity) / 6000;
+            const chargeableWeight = Math.max(actualWeight, volumetricWeight);
+            const result = document.getElementById('calculatorResult');
+            const quoteLink = document.getElementById('calculatorQuoteLink');
+            result.textContent = `Estimated total volume: ${cbm.toFixed(3)} m³ · volumetric weight: ${volumetricWeight.toFixed(1)} kg · estimated chargeable weight: ${chargeableWeight.toFixed(1)} kg. Carrier rules may differ.`;
+            result.hidden = false;
+            const params = new URLSearchParams({
+                length: String(length), width: String(width), height: String(height),
+                quantity: String(quantity), weight: String(actualWeight.toFixed(1)),
+                chargeableWeight: chargeableWeight.toFixed(1), cbm: cbm.toFixed(3),
+                volumetricWeight: volumetricWeight.toFixed(1)
+            });
+            quoteLink.href = `quote.html?${params.toString()}`;
+            quoteLink.hidden = false;
+        });
+    }
+
+    // ========================================
+    // GUIDED MULTI-STEP QUOTE FORM
+    // ========================================
+
+    const quoteSteps = Array.from(document.querySelectorAll('[data-quote-step]'));
+    const quoteNext = document.getElementById('quoteNext');
+    const quotePrevious = document.getElementById('quotePrevious');
+    const quoteSubmit = document.getElementById('quoteSubmit');
+    const quoteFormStatus = document.getElementById('quoteFormStatus');
+    let activeQuoteStep = 0;
+
+    function showQuoteStep(index) {
+        activeQuoteStep = index;
+        quoteSteps.forEach((step, stepIndex) => {
+            const active = stepIndex === index;
+            step.hidden = !active;
+            step.classList.toggle('is-active', active);
+        });
+        document.querySelectorAll('[data-step-indicator]').forEach((indicator) => {
+            const active = Number(indicator.dataset.stepIndicator) === index;
+            indicator.classList.toggle('is-active', active);
+            if (active) indicator.setAttribute('aria-current', 'step');
+            else indicator.removeAttribute('aria-current');
+        });
+        if (quotePrevious) quotePrevious.hidden = index === 0;
+        if (quoteNext) quoteNext.hidden = index === quoteSteps.length - 1;
+        if (quoteSubmit) quoteSubmit.hidden = index !== quoteSteps.length - 1;
+        if (quoteFormStatus) quoteFormStatus.textContent = `Step ${index + 1} of ${quoteSteps.length}`;
+    }
+
+    if (quoteSteps.length && quoteNext && quotePrevious) {
+        quoteNext.addEventListener('click', () => {
+            const fields = Array.from(quoteSteps[activeQuoteStep].querySelectorAll('input, select, textarea'));
+            const invalid = fields.find((field) => !field.checkValidity());
+            if (invalid) {
+                invalid.reportValidity();
+                return;
+            }
+            showQuoteStep(Math.min(activeQuoteStep + 1, quoteSteps.length - 1));
+        });
+        quotePrevious.addEventListener('click', () => showQuoteStep(Math.max(activeQuoteStep - 1, 0)));
+        showQuoteStep(0);
+
+        const quoteParams = new URLSearchParams(window.location.search);
+        ['length', 'width', 'height', 'quantity', 'weight'].forEach((name) => {
+            const field = document.getElementById(name);
+            const value = quoteParams.get(name);
+            if (field && value) field.value = value;
+        });
+        const dimensions = ['length', 'width', 'height'].map((name) => quoteParams.get(name));
+        if (quoteFormStatus && dimensions.every(Boolean) && quoteParams.has('cbm')) {
+            quoteFormStatus.textContent = `Calculator details loaded: ${quoteParams.get('cbm')} m³, ${quoteParams.get('volumetricWeight')} kg volumetric weight. Step 1 of ${quoteSteps.length}`;
+        }
+        const quoteMessage = document.getElementById('message');
+        if (quoteMessage && quoteParams.has('cbm')) {
+            quoteMessage.value = `Calculator estimate: ${quoteParams.get('cbm')} m³ total CBM; ${quoteParams.get('volumetricWeight')} kg volumetric weight; ${quoteParams.get('chargeableWeight')} kg estimated chargeable weight (carrier rules may differ).`;
+        }
     }
     
     // ========================================
@@ -272,12 +278,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const navMenu = document.getElementById('navMenu');
     
     if (hamburger && navMenu) {
+        hamburger.setAttribute('role', 'button');
+        hamburger.setAttribute('tabindex', '0');
+        hamburger.setAttribute('aria-label', 'Toggle navigation menu');
+        hamburger.setAttribute('aria-controls', 'navMenu');
+        hamburger.setAttribute('aria-expanded', 'false');
         // Toggle menu on hamburger click
         hamburger.addEventListener('click', function(e) {
             e.stopPropagation();
-            this.classList.toggle('active');
-            navMenu.classList.toggle('active');
-            document.body.classList.toggle('no-scroll');
+            const expanded = !this.classList.contains('active');
+            this.classList.toggle('active', expanded);
+            navMenu.classList.toggle('active', expanded);
+            this.setAttribute('aria-expanded', String(expanded));
+            document.body.classList.toggle('no-scroll', expanded);
+        });
+        hamburger.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                this.click();
+            }
         });
         
         // Close menu when a nav link is clicked
@@ -289,9 +308,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 hamburger.classList.remove('active');
                 navMenu.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
                 document.body.classList.remove('no-scroll');
             });
         });
+    }
+
+    if (!document.querySelector('.mobile-conversion-bar')) {
+        const conversionBar = document.createElement('nav');
+        conversionBar.className = 'mobile-conversion-bar';
+        conversionBar.setAttribute('aria-label', 'Quick contact actions');
+        conversionBar.innerHTML = '<a class="conversion-call" href="tel:+233245359395"><i class="fas fa-phone" aria-hidden="true"></i><span>Call Dispatch</span></a><a class="conversion-whatsapp" href="https://wa.me/233245359395?text=Hi%20Perfect%20Page%20Freight%2C%20I%20would%20like%20a%20freight%20quote." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp Quote</span></a>';
+        document.body.appendChild(conversionBar);
     }
     
     // ========================================
@@ -345,29 +373,18 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!footer.querySelector('.footer-social')) {
             const social = document.createElement('div');
             social.className = 'footer-social';
-            social.innerHTML = `<a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                <a href="https://wa.me/233245359395" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>`;
+            social.innerHTML = '<a href="https://wa.me/233245359395" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>';
             const firstColumn = footer.querySelector('.footer-col');
             if (firstColumn) firstColumn.appendChild(social);
         }
 
-        const socialLinks = {
-            Facebook: 'https://www.facebook.com/your-page',
-            Instagram: 'https://www.instagram.com/your-handle',
-            LinkedIn: 'https://www.linkedin.com/company/your-company',
-            TikTok: 'https://www.tiktok.com/@your-handle',
-            WhatsApp: 'https://wa.me/233245359395'
-        };
         footer.querySelectorAll('.footer-social a').forEach(link => {
             const label = link.getAttribute('aria-label');
-            if (socialLinks[label]) {
-                link.href = socialLinks[label];
+            if (label === 'WhatsApp') {
+                link.href = 'https://wa.me/233245359395';
                 link.target = '_blank';
-                link.rel = 'noopener';
-            }
+                link.rel = 'noopener noreferrer';
+            } else link.remove();
         });
 
         footer.querySelectorAll('a[href="#"]').forEach(link => {
@@ -376,12 +393,24 @@ document.addEventListener('DOMContentLoaded', function() {
             if (label.includes('warehouse')) link.href = 'warehousing.html';
         });
     });
+
+    document.querySelectorAll('.social-links-row a[href="#"], .social-links a[href="#"]').forEach(link => {
+        if (link.getAttribute('aria-label') === 'WhatsApp') {
+            link.href = 'https://wa.me/233245359395';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+        } else link.remove();
+    });
+    document.querySelectorAll('.social-links-row, .social-links').forEach(container => {
+        if (!container.querySelector('a')) container.remove();
+    });
     
     // Close mobile menu on escape key
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && navMenu && navMenu.classList.contains('active')) {
             hamburger.classList.remove('active');
             navMenu.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
             document.body.classList.remove('no-scroll');
         }
     });
@@ -395,6 +424,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!isClickInsideNav && !isClickOnHamburger) {
                 hamburger.classList.remove('active');
                 navMenu.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
                 document.body.classList.remove('no-scroll');
             }
         }
@@ -440,7 +470,7 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
         statNumbers.forEach(stat => {
             const countTo = parseInt(stat.getAttribute('data-count'));
-            stat.textContent = countTo + '+';
+            stat.textContent = `${countTo.toLocaleString()}+`;
         });
     }
     
@@ -460,7 +490,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 clearInterval(timer);
             }
             
-            element.textContent = current + '+';
+            element.textContent = `${current.toLocaleString()}+`;
         }, 16);
     }
     
@@ -509,6 +539,42 @@ document.addEventListener('DOMContentLoaded', function() {
     
     const quoteForm = document.getElementById('quoteForm');
     const contactForm = document.getElementById('contactForm');
+    if (quoteForm && quoteSteps.length) quoteForm.dataset.wizardEnhanced = 'true';
+
+    function submitForm(form, submitButton, successMessageId) {
+        const originalText = submitButton.innerHTML;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
+        submitButton.disabled = true;
+
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+        })
+            .then((response) => {
+                if (!response.ok) throw new Error('The form provider returned an unsuccessful response.');
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.includes('application/json')) return;
+                return response.json().then((result) => {
+                    if (result.success === false) throw new Error('The form provider could not accept the submission.');
+                });
+            })
+            .then(() => {
+                form.style.display = 'none';
+                const successMessage = document.getElementById(successMessageId);
+                if (successMessage) successMessage.style.display = 'block';
+                form.reset();
+            })
+            .catch(() => {
+                submitButton.innerHTML = 'Could not send — please try again';
+                submitButton.style.background = '#EF4444';
+                submitButton.disabled = false;
+                window.setTimeout(() => {
+                    submitButton.innerHTML = originalText;
+                    submitButton.style.background = '';
+                }, 4000);
+            });
+    }
     
     // Function to validate form
     function validateForm(form) {
@@ -587,84 +653,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
             
-            const submitBtn = this.querySelector('.submit-btn');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
-            
-            const formData = new FormData(this);
-            
-            // Log what's being sent (for debugging)
-            console.log('Sending form data:');
-            for (let pair of formData.entries()) {
-                console.log(pair[0] + ': ' + pair[1]);
-            }
-            
-            fetch(this.action, {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => {
-                console.log('Response status:', response.status);
-                return response.text();
-            })
-            .then(data => {
-                console.log('Response data:', data);
-                
-                // Check if the response contains success indicators
-                if (data.includes('success') || data.includes('ok') || data.includes('Thank you')) {
-                    // Hide form, show success message
-                    this.style.display = 'none';
-                    const successMsg = document.getElementById('successMessage');
-                    if (successMsg) {
-                        successMsg.style.display = 'block';
-                    }
-                    this.reset();
-                } else {
-                    // Try parsing as JSON
-                    try {
-                        const jsonData = JSON.parse(data);
-                        if (jsonData.success) {
-                            this.style.display = 'none';
-                            const successMsg = document.getElementById('successMessage');
-                            if (successMsg) {
-                                successMsg.style.display = 'block';
-                            }
-                            this.reset();
-                        } else {
-                            throw new Error('Server returned error: ' + jsonData.message);
-                        }
-                    } catch (e) {
-                        // If it's HTML response, assume success (FormSubmit returns HTML)
-                        this.style.display = 'none';
-                        const successMsg = document.getElementById('successMessage');
-                        if (successMsg) {
-                            successMsg.style.display = 'block';
-                        }
-                        this.reset();
-                    }
-                }
-                
-                submitBtn.innerHTML = 'Sent Successfully';
-                submitBtn.style.background = '#10B981';
-                
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.style.background = '';
-                    submitBtn.disabled = false;
-                }, 3000);
-            })
-            .catch(error => {
-                console.error('Fetch error:', error);
-                submitBtn.innerHTML = 'Failed to Send';
-                submitBtn.style.background = '#EF4444';
-                
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.style.background = '';
-                    submitBtn.disabled = false;
-                }, 3000);
-            });
+            submitForm(this, this.querySelector('.submit-btn'), 'successMessage');
         });
     }
     
@@ -677,83 +666,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
             
-            const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
-            
-            const formData = new FormData(this);
-            
-            // Log what's being sent (for debugging)
-            console.log('Sending contact form data:');
-            for (let pair of formData.entries()) {
-                console.log(pair[0] + ': ' + pair[1]);
-            }
-            
-            fetch(this.action, {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => {
-                console.log('Response status:', response.status);
-                return response.text();
-            })
-            .then(data => {
-                console.log('Response data:', data);
-                
-                // Check if the response contains success indicators
-                if (data.includes('success') || data.includes('ok') || data.includes('Thank you')) {
-                    this.style.display = 'none';
-                    const successMsg = document.getElementById('contactSuccessMessage');
-                    if (successMsg) {
-                        successMsg.style.display = 'block';
-                    }
-                    this.reset();
-                } else {
-                    // Try parsing as JSON
-                    try {
-                        const jsonData = JSON.parse(data);
-                        if (jsonData.success) {
-                            this.style.display = 'none';
-                            const successMsg = document.getElementById('contactSuccessMessage');
-                            if (successMsg) {
-                                successMsg.style.display = 'block';
-                            }
-                            this.reset();
-                        } else {
-                            throw new Error('Server returned error: ' + jsonData.message);
-                        }
-                    } catch (e) {
-                        // If it's HTML response, assume success (FormSubmit returns HTML)
-                        this.style.display = 'none';
-                        const successMsg = document.getElementById('contactSuccessMessage');
-                        if (successMsg) {
-                            successMsg.style.display = 'block';
-                        }
-                        this.reset();
-                    }
-                }
-                
-                submitBtn.innerHTML = 'Sent Successfully';
-                submitBtn.style.background = '#10B981';
-                
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.style.background = '';
-                    submitBtn.disabled = false;
-                }, 3000);
-            })
-            .catch(error => {
-                console.error('Fetch error:', error);
-                submitBtn.innerHTML = 'Failed to Send';
-                submitBtn.style.background = '#EF4444';
-                
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.style.background = '';
-                    submitBtn.disabled = false;
-                }, 3000);
-            });
+            submitForm(this, this.querySelector('button[type="submit"]'), 'contactSuccessMessage');
         });
     }
     

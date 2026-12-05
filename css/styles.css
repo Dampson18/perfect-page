@@ -4365,3 +4365,72 @@ body.dark-mode .chatbot-window,body.dark-mode .tracking-box { background:#11232F
     html { scroll-behavior:auto!important; }
     *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+/* Conversion, performance, and touch-target refinements */
+.loader-overlay { display:none!important; }
+.stat-number::after { content:none; }
+.service-card { padding:0; text-align:left; }
+.service-card-image { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; margin:0 0 20px; }
+.service-card h3,.service-card p,.service-card .service-link { margin-left:24px; margin-right:24px; }
+.service-card h3 { margin-top:0; }
+.service-card .service-link { margin-bottom:24px; }
+.why-benefits-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.why-benefit-card { min-height:190px; padding:24px 20px; border:1px solid var(--gray-200); border-radius:var(--radius-lg); background:var(--white); box-shadow:var(--shadow-sm); }
+.why-benefit-card > i { display:grid; width:48px; height:48px; place-items:center; margin-bottom:16px; border-radius:14px; color:#075985; background:#DFF5F4; font-size:21px; }
+.why-benefit-card h3 { margin:0 0 8px; color:var(--primary-dark); font-size:17px; }
+.why-benefit-card p { margin:0; color:#475569; font-size:14px; line-height:1.6; }
+.calculator-section { padding:var(--section-padding); background:linear-gradient(140deg,#E6F3F0,#F8FAFC); }
+.calculator-layout { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:48px; align-items:start; }
+.freight-calculator { padding:28px; border:1px solid #D3DEE5; border-radius:var(--radius-lg); background:#fff; box-shadow:var(--shadow-md); }
+.calculator-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+.calculator-fields label { display:grid; gap:7px; color:#17324A; font-size:14px; font-weight:700; }
+.calculator-fields input { min-width:0; min-height:48px; padding:10px 12px; border:1px solid #94A3B8; border-radius:8px; color:#0F172A; background:#fff; font:inherit; }
+.calculator-result { margin:18px 0; padding:14px; border-left:4px solid #0F766E; border-radius:6px; background:#E7F7F3; color:#123B37; line-height:1.6; }
+.calculator-quote-link { margin-top:8px; }
+.quote-stepper { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:18px; }
+.quote-step-indicator { padding:10px 6px; border-radius:8px; background:#E2E8F0; color:#334155; text-align:center; font-size:12px; font-weight:700; }
+.quote-step-indicator.is-active { color:#fff; background:#075985; }
+.quote-form-status { min-height:24px; margin-bottom:12px; color:#334155; font-size:14px; font-weight:600; }
+.quote-step h2 { margin:0 0 6px; color:#0F2942; font-size:24px; }
+.quote-step > p { margin-bottom:22px; color:#475569; }
+.quote-step-actions { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:10px; }
+.quote-step-actions > button { min-height:48px; }
+.quote-dimensions { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.tracking-checkpoints { display:grid; gap:10px; padding:0; list-style:none; }
+.tracking-checkpoints .tracking-milestone { padding:12px 14px; border:1px solid #CBD5E1; border-radius:8px; color:#334155; background:#F8FAFC; }
+.footer-map-wrap { overflow:hidden; margin:28px 0 0; border:1px solid rgba(255,255,255,.2); border-radius:14px; }
+.footer-map-wrap iframe { display:block; width:100%; height:280px; border:0; }
+.mobile-conversion-bar { display:none; }
+.hamburger { width:48px; height:48px; min-width:48px; min-height:48px; display:inline-flex; align-items:center; justify-content:center; }
+.header .nav-link,.footer a,.btn,.btn-nav { min-height:44px; }
+
+body.dark-mode .why-benefit-card { background:#132635; border-color:rgba(153,246,228,.16); }
+body.dark-mode .why-benefit-card h3,body.dark-mode .why-benefit-card p { color:#E2EEEE; }
+body.dark-mode .calculator-section { background:linear-gradient(140deg,#102330,#17313D); }
+body.dark-mode .freight-calculator { background:#132635; border-color:#3D5360; }
+body.dark-mode .calculator-fields label,body.dark-mode .quote-step h2,body.dark-mode .quote-form-status { color:#F3FAFA; }
+body.dark-mode .calculator-fields input { color:#F8FAFC; background:#0F1D27; border-color:#526675; }
+
+@media (max-width:900px) {
+    .why-benefits-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .calculator-layout { grid-template-columns:1fr; gap:24px; }
+}
+@media (max-width:768px) {
+    body { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
+    .mobile-conversion-bar { position:fixed; z-index:1000; right:0; bottom:0; left:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.98); border-top:1px solid #CBD5E1; box-shadow:0 -8px 26px rgba(15,23,42,.14); }
+    .mobile-conversion-bar a { min-height:48px; display:flex; align-items:center; justify-content:center; gap:9px; border-radius:9px; color:#fff; font-weight:800; text-decoration:none; }
+    .conversion-call { background:#075985; }
+    .conversion-whatsapp { background:#087F5B; }
+    .whatsapp-float { bottom:calc(82px + env(safe-area-inset-bottom))!important; }
+    .chatbot-toggle { bottom:calc(82px + env(safe-area-inset-bottom))!important; }
+    .chatbot-window { bottom:calc(142px + env(safe-area-inset-bottom))!important; }
+}
+@media (max-width:540px) {
+    .why-benefits-grid { grid-template-columns:1fr; }
+    .why-benefit-card { min-height:0; }
+    .calculator-fields,.quote-dimensions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .quote-stepper { gap:4px; }
+    .quote-step-indicator { font-size:10px; }
+    .freight-calculator { padding:18px; }
+    .footer-map-wrap iframe { height:220px; }
+}

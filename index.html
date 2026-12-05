@@ -12,7 +12,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#0A1628">
     <meta name="author" content="Perfect Page Freight Logistics">
-    <meta name="canonical" content="https://www.perfectpagefreight.com/">
+    <link rel="canonical" href="https://www.perfectpagefreight.com/">
     
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:type" content="website">
@@ -43,7 +43,7 @@
 <body>
 
 <!-- ==================== LOADER WITH MOTTO ==================== -->
-<div class="loader-overlay" id="loader">
+<div class="loader-overlay" id="loader" aria-hidden="true">
     <div class="loader-container">
         <div class="loader-logo">
             <div class="logo-icon">P</div>
@@ -59,7 +59,7 @@
             <div class="loader-bar"></div>
             <div class="loader-bar"></div>
             <div class="loader-bar"></div>
-            class="loader-bar"></div>
+            <div class="loader-bar"></div>
         </div>
         <div class="loader-text">
             Loading<span class="dots"><span>.</span><span>.</span><span>.</span></span>
@@ -171,26 +171,22 @@
                     </div>
                     <div class="hero-stats">
                         <div class="stat-item">
-                            <span class="stat-number" data-count="15">0</span>
+                            <span class="stat-number" data-count="10">10+</span>
                             <span class="stat-label">Years Experience</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number" data-count="5000">0</span>
+                            <span class="stat-number" data-count="5000">5,000+</span>
                             <span class="stat-label">Shipments Delivered</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number" data-count="1200">0</span>
+                            <span class="stat-number" data-count="1200">1,200+</span>
                             <span class="stat-label">Happy Clients</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" data-count="50">0</span>
-                            <span class="stat-label">Global Partners</span>
                         </div>
                     </div>
                 </div>
                 <div class="hero-image">
                     <div class="image-wrapper">
-                        <img src="images/hero-shipping.jpg" alt="Container ship at port - Perfect Page Freight Logistics" loading="lazy">
+                        <img src="images/hero-shipping.jpg" alt="Container ship at port - Perfect Page Freight Logistics" width="6213" height="4142" fetchpriority="high" decoding="async">
                         <div class="image-overlay"></div>
                     </div>
                     <div class="hero-floating-card floating-card-1">
@@ -232,23 +228,35 @@
             
             <div class="services-grid">
                 <a href="sea-freight.html" class="service-card">
-                    <div class="service-icon"><i class="fas fa-ship"></i></div>
+                    <img class="service-card-image" src="images/sea-freight.jpg" alt="Freight containers at a seaport" width="6000" height="4000" loading="lazy" decoding="async">
                     <h3>Sea Freight</h3>
                     <p>Reliable ocean freight with FCL and LCL options to major global ports. We handle everything from documentation to delivery.</p>
                     <span class="service-link">Learn More <i class="fas fa-arrow-right"></i></span>
                 </a>
                 
                 <a href="air-freight.html" class="service-card">
-                    <div class="service-icon"><i class="fas fa-plane"></i></div>
+                    <img class="service-card-image" src="images/cargo-plane.jpg" alt="Cargo aircraft ready for air freight" width="720" height="689" loading="lazy" decoding="async">
                     <h3>Air Freight</h3>
                     <p>Fast and secure air cargo services for time-sensitive shipments. Express delivery to destinations worldwide.</p>
                     <span class="service-link">Learn More <i class="fas fa-arrow-right"></i></span>
                 </a>
                 
                 <a href="land-transport.html" class="service-card">
-                    <div class="service-icon"><i class="fas fa-truck"></i></div>
+                    <img class="service-card-image" src="images/land-transport.jpg" alt="Freight truck supporting regional transport" width="4528" height="6789" loading="lazy" decoding="async">
                     <h3>Land Transport</h3>
                     <p>Efficient road freight solutions across Ghana and West Africa. Full truckload and less-than-truckload options available.</p>
+                    <span class="service-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="customs-clearing.html" class="service-card">
+                    <img class="service-card-image" src="images/man-at-work.jpg" alt="Cargo inspection and customs documentation work" width="572" height="1280" loading="lazy" decoding="async">
+                    <h3>Customs Clearing</h3>
+                    <p>Documentation coordination and customs clearance support for imports and exports moving through Ghana.</p>
+                    <span class="service-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="warehousing.html" class="service-card">
+                    <img class="service-card-image" src="images/gallery-4.jpg" alt="Warehouse cargo handling operation" width="4528" height="6789" loading="lazy" decoding="async">
+                    <h3>Warehousing</h3>
+                    <p>Storage and cargo-handling support to help businesses coordinate inventory between transport legs.</p>
                     <span class="service-link">Learn More <i class="fas fa-arrow-right"></i></span>
                 </a>
             </div>
@@ -265,39 +273,6 @@
                     <a href="warehousing.html" class="btn btn-secondary">Warehousing</a>
                     <a href="tracking.html" class="btn btn-secondary">Shipment Tracking</a>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== PERFORMANCE FEATURES ========== -->
-    <section class="feature-panel">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag"><span class="line"></span> Why Businesses Choose Us <span class="line"></span></span>
-                <h2 class="section-title">Built for speed, reliability, and <span class="highlight">total peace of mind</span></h2>
-            </div>
-
-            <div class="feature-grid">
-                <article class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-route"></i></div>
-                    <h3>End-to-End Visibility</h3>
-                    <p>From the moment cargo is booked to final delivery, we stay on top of every milestone and keep you informed.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-file-contract"></i></div>
-                    <h3>Customs Expertise</h3>
-                    <p>Our specialists manage documentation and compliance to reduce delays, penalties, and avoidable errors.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-warehouse"></i></div>
-                    <h3>Warehousing Support</h3>
-                    <p>Flexible storage, inventory handling, and short-term fulfillment solutions for growing businesses.</p>
-                </article>
-                <article class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
-                    <h3>Dedicated Support</h3>
-                    <p>Our team remains responsive, proactive, and available when you need answers, updates, or urgent assistance.</p>
-                </article>
             </div>
         </div>
     </section>
@@ -366,52 +341,43 @@
         </div>
     </section>
 
-    <!-- ========== WHY CHOOSE US ========== -->
+    <!-- ========== WHY CHOOSE US: CONSOLIDATED GRID ========== -->
     <section class="why-choose" id="why-choose">
         <div class="container">
-            <div class="why-choose-grid">
-                <div class="why-choose-image">
-                    <img src="images/why-choose-us.jpg" alt="Professional logistics team handling cargo" loading="lazy">
-                </div>
-                <div class="why-choose-content">
-                    <span class="section-tag"><span class="line"></span> Why Choose Us <span class="line"></span></span>
-                    <h2 class="section-title">Your Success is <span class="highlight">Our Priority</span></h2>
-                    <p class="section-description">
-                        We combine 10+ years of industry expertise with a commitment to excellence, 
-                        ensuring your cargo reaches its destination safely and on time — every time.
-                    </p>
-                    <ul class="why-choose-list">
-                        <li>
-                            <div class="icon-wrapper"><i class="fas fa-award"></i></div>
-                            <div>
-                                <strong>10+ Years of Excellence</strong>
-                                <p>Proven track record in freight forwarding and logistics management across Ghana and international markets.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon-wrapper"><i class="fas fa-shield-alt"></i></div>
-                            <div>
-                                <strong>Fully Licensed &amp; Insured</strong>
-                                <p>We are a registered, compliant, and fully insured freight forwarding company operating in Ghana.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon-wrapper"><i class="fas fa-map-marked-alt"></i></div>
-                            <div>
-                                <strong>Real-Time Shipment Tracking</strong>
-                                <p>Stay updated with our advanced tracking system (coming soon) — full visibility of your cargo at every stage.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon-wrapper"><i class="fas fa-passport"></i></div>
-                            <div>
-                                <strong>Customs Clearance Experts</strong>
-                                <p>Our team navigates complex customs regulations so you don't have to worry about documentation or delays.</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+            <div class="section-header">
+                <span class="section-tag"><span class="line"></span> Why Choose Us <span class="line"></span></span>
+                <h2 class="section-title">Your success is <span class="highlight">our priority</span></h2>
+                <p class="section-description">One coordinated team for freight planning, clearance support, cargo handling, and shipment updates.</p>
             </div>
+            <div class="why-benefits-grid">
+                <article class="why-benefit-card"><i class="fas fa-route" aria-hidden="true"></i><h3>Multimodal freight</h3><p>Sea, air, and road options coordinated around your cargo and route.</p></article>
+                <article class="why-benefit-card"><i class="fas fa-file-shield" aria-hidden="true"></i><h3>Clearance support</h3><p>Documentation and customs coordination for Ghana import and export movements.</p></article>
+                <article class="why-benefit-card"><i class="fas fa-boxes-stacked" aria-hidden="true"></i><h3>Cargo handling</h3><p>Practical support across handling, storage, and handoffs between transport legs.</p></article>
+                <article class="why-benefit-card"><i class="fas fa-headset" aria-hidden="true"></i><h3>Direct dispatch contact</h3><p>Contact the operations team for updates and time-sensitive shipment questions.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CBM & AIR WEIGHT CALCULATOR ========== -->
+    <section class="calculator-section" id="freight-calculator">
+        <div class="container calculator-layout">
+            <div>
+                <span class="section-tag"><span class="line"></span> Plan your shipment <span class="line"></span></span>
+                <h2 class="section-title">Estimate cargo <span class="highlight">volume and air weight</span></h2>
+                <p class="section-description">Enter package dimensions in centimetres and actual weight in kilograms. Air volumetric weight uses the common 6,000 cm³/kg divisor; carrier rules may differ.</p>
+            </div>
+            <form class="freight-calculator" id="freightCalculator">
+                <div class="calculator-fields">
+                    <label>Length (cm)<input name="length" type="number" min="0.1" step="0.1" required inputmode="decimal"></label>
+                    <label>Width (cm)<input name="width" type="number" min="0.1" step="0.1" required inputmode="decimal"></label>
+                    <label>Height (cm)<input name="height" type="number" min="0.1" step="0.1" required inputmode="decimal"></label>
+                    <label>Packages<input name="quantity" type="number" min="1" step="1" value="1" required inputmode="numeric"></label>
+                    <label>Actual weight (kg)<input name="weight" type="number" min="0.1" step="0.1" required inputmode="decimal"></label>
+                </div>
+                <button class="btn btn-primary" type="submit"><i class="fas fa-calculator" aria-hidden="true"></i> Calculate estimate</button>
+                <div class="calculator-result" id="calculatorResult" role="status" aria-live="polite" hidden></div>
+                <a class="btn btn-secondary calculator-quote-link" id="calculatorQuoteLink" href="quote.html" hidden>Use these details in a quote</a>
+            </form>
         </div>
     </section>
 
@@ -490,10 +456,10 @@
             <div class="tracking-box">
                 <span class="section-tag" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.12);"><span class="line"></span> Shipment tracking <span class="line"></span></span>
                 <h2 class="section-title" style="color: white; margin-top: 8px;">Track your cargo via WhatsApp or direct dispatch</h2>
-                <p style="max-width: 600px; color: rgba(255,255,255,0.8);">Send your booking number or container reference and our dispatch team will confirm the latest shipping status.</p>
-                <form action="https://wa.me/233245359395" method="get" target="_blank">
-                    <input type="text" name="text" placeholder="Enter your tracking or booking number" aria-label="Tracking ID" />
-                    <button type="submit">Track on WhatsApp</button>
+                <p style="max-width: 600px; color: rgba(255,255,255,0.8);">Look up a shipment reference or send it to dispatch for a confirmed update. Live carrier records require dispatch confirmation.</p>
+                <form action="tracking.html" method="get">
+                    <input type="text" name="reference" placeholder="Container, B/L, or AWB reference" aria-label="Shipment reference" required />
+                    <button type="submit">Check shipment</button>
                 </form>
             </div>
         </div>
@@ -517,14 +483,12 @@
                         <i class="fas fa-star"></i><i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                     </div>
-                    <p class="testimonial-text">
-                        "Perfect Page Freight handled our container shipment from China to Tema with zero issues. Professional, reliable, and very affordable. They made the entire process seamless."
-                    </p>
+                    <p class="testimonial-text">Container freight route profile: China to Tema. Ask our team to confirm route options, documentation, and current port handling timelines for your cargo.</p>
                     <div class="testimonial-author">
-                        <img src="images/client-1.jpg" alt="Kwame Mensah" loading="lazy">
+                        <img src="images/sea-freight.jpg" alt="Containerized sea freight" width="800" height="520" loading="lazy" decoding="async">
                         <div>
-                            <strong>Kwame Mensah</strong>
-                            <span>CEO, Mensah Trading Co.</span>
+                            <strong>Sea freight planning</strong>
+                            <span>Example route profile · not a client testimonial</span>
                         </div>
                     </div>
                 </div>
@@ -535,14 +499,12 @@
                         <i class="fas fa-star"></i><i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                     </div>
-                    <p class="testimonial-text">
-                        "Their air freight service helped us meet a tight deadline for an urgent client order. The team was responsive and kept us informed every step of the way."
-                    </p>
+                    <p class="testimonial-text">Time-sensitive air cargo profile: confirm chargeable weight, flight routing, and the latest arrival and clearance estimates with dispatch before booking.</p>
                     <div class="testimonial-author">
-                        <img src="images/client-2.jpg" alt="Ama Serwaa" loading="lazy">
+                        <img src="images/cargo-plane.jpg" alt="Air cargo aircraft" width="800" height="520" loading="lazy" decoding="async">
                         <div>
-                            <strong>Ama Serwaa</strong>
-                            <span>Operations Manager, Serwaa Exports</span>
+                            <strong>Air cargo planning</strong>
+                            <span>Service profile · not a client testimonial</span>
                         </div>
                     </div>
                 </div>
@@ -553,14 +515,12 @@
                         <i class="fas fa-star"></i><i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                     </div>
-                    <p class="testimonial-text">
-                        "Perfect Page Freight is our go-to logistics partner for West African distribution. Their land transport services are reliable, efficient, and cost-effective."
-                    </p>
+                    <p class="testimonial-text">Regional road freight profile: share collection and delivery points, cargo dimensions, and delivery window so the team can confirm a suitable plan.</p>
                     <div class="testimonial-author">
-                        <img src="images/client-3.jpg" alt="James Osei" loading="lazy">
+                        <img src="images/land-transport.jpg" alt="Regional freight truck" width="800" height="520" loading="lazy" decoding="async">
                         <div>
-                            <strong>James Osei</strong>
-                            <span>Director, Osei Distributors</span>
+                            <strong>Regional road freight</strong>
+                            <span>Service profile · not a client testimonial</span>
                         </div>
                     </div>
                 </div>
@@ -595,9 +555,9 @@
                 <a class="btn btn-primary" href="gallery.html">Explore Our Operations <i class="fas fa-arrow-right"></i></a>
             </div>
             <figure class="operations-feature-media">
-                <video controls playsinline preload="none" poster="images/gallery-4.jpg" aria-label="Warehouse freight operations">
+                <video controls playsinline preload="none" poster="images/gallery-4.jpg" width="1280" height="720" aria-label="Warehouse freight operations">
                     <source src="images/warehouse.mp4" type="video/mp4">
-                    Your browser does not support embedded video.
+                    <a href="images/gallery-4.jpg">View a photo of warehouse freight operations</a>
                 </video>
                 <figcaption><i class="fas fa-play-circle" aria-hidden="true"></i> A closer look at our warehouse operations</figcaption>
             </figure>
@@ -672,10 +632,14 @@
                     </li>
                     <li>
                         <i class="fas fa-map-marker-alt"></i>
-                        <span>Accra, Ghana</span>
+                        <span>Accra, Ghana · street address to be confirmed</span>
                     </li>
+                    <li><i class="fas fa-certificate"></i><span>Customs House Agent licence under Act 891; CUBAG registration CU0458 (certificate displayed on this site).</span></li>
                 </ul>
             </div>
+        </div>
+        <div class="footer-map-wrap">
+            <iframe title="Map search for Perfect Page Freight Logistics in Accra, Ghana" src="https://www.google.com/maps?q=Perfect%20Page%20Freight%20Logistics%2C%20Accra%2C%20Ghana&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         
         <div class="footer-bottom">
