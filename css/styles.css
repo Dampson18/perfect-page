@@ -4215,7 +4215,7 @@ button:focus:not(:focus-visible) {
 :root { --white:#EDF4F1; --off-white:#DCE8E2; --gray-50:#F1F6F3; --gray-100:#E7EFEA; }
 body { background:radial-gradient(circle at 8% 15%,rgba(14,165,164,.14),transparent 22rem),radial-gradient(circle at 92% 65%,rgba(249,115,22,.10),transparent 24rem),linear-gradient(135deg,#EDF4F1 0%,#F5F8F6 48%,#DCE9E3 100%) !important; }
 .feature-panel { background:linear-gradient(135deg,rgba(7,20,33,.96),rgba(21,59,88,.92)),url('../images/gallery-4.jpg') center/cover !important; }
-.feature-panel .section-title,.feature-panel .section-description,.feature-panel h2,.feature-panel h3,.feature-panel p { color:#fff; }
+.feature-panel .section-title,.feature-panel .section-description { color:#fff; }
 .process-section { background:radial-gradient(circle at 84% 20%,rgba(14,165,164,.14),transparent 20rem),linear-gradient(135deg,#EDF4F0 0%,#DCE9E3 100%) !important; }
 .coverage-section { background:linear-gradient(120deg,rgba(9,24,39,.94),rgba(21,83,103,.88)),url('../images/gallery-1.jpg') center/cover !important; }
 .cta-section { background:radial-gradient(circle at 82% 18%,rgba(45,212,191,.14),transparent 28%),linear-gradient(135deg,#091827 0%,#15354D 100%) !important; }
