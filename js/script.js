@@ -77,6 +77,18 @@ document.addEventListener('DOMContentLoaded', function() {
         document.head.appendChild(favicon);
     }
 
+    const companyEmail = 'perfectpagefreightlogistics@gmail.com';
+    const founderEmail = 'Bernard.dodoo@yahoo.com';
+    document.querySelectorAll('a[href^="mailto:info@perfectpagefreight.com"]').forEach((link) => {
+        link.href = `mailto:${companyEmail}`;
+        link.textContent = companyEmail;
+        const separator = document.createTextNode(' · ');
+        const founderLink = document.createElement('a');
+        founderLink.href = `mailto:${founderEmail}`;
+        founderLink.textContent = founderEmail;
+        link.after(separator, founderLink);
+    });
+
     const hasLocalBusinessSchema = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).some((schema) => {
         try {
             const data = JSON.parse(schema.textContent);
@@ -95,12 +107,28 @@ document.addEventListener('DOMContentLoaded', function() {
             name: 'Perfect Page Freight Logistics',
             url: 'https://www.perfectpagefreight.com/',
             telephone: '+233245359395',
-            email: 'info@perfectpagefreight.com',
+            email: companyEmail,
             address: { '@type': 'PostalAddress', addressLocality: 'Accra', addressCountry: 'GH' },
             areaServed: [{ '@type': 'Country', name: 'Ghana' }, { '@type': 'Place', name: 'West Africa' }]
         });
         document.head.appendChild(businessSchema);
     }
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((schema) => {
+        try {
+            const data = JSON.parse(schema.textContent);
+            const updateEmail = (value) => {
+                if (!value || typeof value !== 'object') return;
+                Object.keys(value).forEach((key) => {
+                    if (key === 'email' && value[key] === 'info@perfectpagefreight.com') value[key] = companyEmail;
+                    else updateEmail(value[key]);
+                });
+            };
+            updateEmail(data);
+            schema.textContent = JSON.stringify(data);
+        } catch (error) {
+            // Leave non-JSON-LD script content untouched.
+        }
+    });
 
     // Replace the placeholder with the real GA4 measurement ID when ready.
     const analyticsId = 'G-XXXXXXXXXX';
@@ -710,7 +738,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     console.log('%c Perfect Page Freight Logistics ', 'background: #0A1628; color: #60A5FA; font-size: 18px; font-weight: bold; padding: 10px 20px; border-radius: 4px;');
     console.log('%c Reliable Freight Forwarder | Your Success Our Priority ', 'color: #1F2937; font-size: 14px;');
-    console.log('Email: info@perfectpagefreight.com | Phone: +233 24 535 9395');
+    console.log('Email: Bernard.dodoo@yahoo.com | perfectpagefreightlogistics@gmail.com | Phone: +233 24 535 9395');
     
 });
 
@@ -783,9 +811,9 @@ document.addEventListener('DOMContentLoaded', function() {
         'tracking': 'Tracking Information\n\nYou can check a shipment reference on our tracking page, view its progress, and ask dispatch for a live confirmation when needed.\n\nWhatsApp: +233 24 535 9395',
         
         // Contact
-        'contact': 'Contact Us\n\nEmail: info@perfectpagefreight.com\nPhone: +233 24 535 9395\nWhatsApp: +233 24 535 9395\nLocation: Accra, Ghana\n\nWe are available Monday-Friday, 8am-6pm.',
+        'contact': 'Contact Us\n\nEmail: Bernard.dodoo@yahoo.com | perfectpagefreightlogistics@gmail.com\nPhone: +233 24 535 9395\nWhatsApp: +233 24 535 9395\nLocation: Accra, Ghana\n\nWe are available Monday-Friday, 8am-6pm.',
         'phone': 'You can reach us at:\n\nPhone: +233 24 535 9395\nWhatsApp: +233 24 535 9395\n\nWe are available Monday-Friday, 8am-6pm.',
-        'email': 'Email us at:\n\ninfo@perfectpagefreight.com\n\nWe will respond within 24 hours.',
+        'email': 'Email us at:\n\nBernard.dodoo@yahoo.com\nperfectpagefreightlogistics@gmail.com\n\nWe will respond within 24 hours.',
         'location': 'Our Location\n\nWe are based in Accra, Ghana.\n\nVisit our Contact page for the Google Maps location.',
         'whatsapp': 'Chat with us on WhatsApp:\n\n+233 24 535 9395\n\nClick the WhatsApp button on our website to start chatting.',
         
@@ -802,7 +830,7 @@ document.addEventListener('DOMContentLoaded', function() {
         'what can you do': 'I can help you with:\n\n- Service information\n- Quote requests\n- Delivery times\n- Tracking updates\n- Customs clearance\n- Company information\n\nJust ask me anything.',
         
         // Goodbye
-        'bye': 'Thank you for chatting with Perfect Page Freight Logistics.\n\nEmail: info@perfectpagefreight.com\nPhone: +233 24 535 9395\n\nHave a great day.',
+        'bye': 'Thank you for chatting with Perfect Page Freight Logistics.\n\nEmail: Bernard.dodoo@yahoo.com | perfectpagefreightlogistics@gmail.com\nPhone: +233 24 535 9395\n\nHave a great day.',
         'goodbye': 'Goodbye. Feel free to reach out anytime for your freight needs.',
         'thank you': 'You are welcome. If you need anything else, just ask.',
         'thanks': 'You are welcome. Is there anything else I can help with?',
@@ -890,7 +918,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
         
-        return 'Thank you for your question.\n\nIf you are asking about our services, quotes, delivery times, or customs clearance, please try rephrasing.\n\nOr contact us directly:\nEmail: info@perfectpagefreight.com\nPhone: +233 24 535 9395';
+        return 'Thank you for your question.\n\nIf you are asking about our services, quotes, delivery times, or customs clearance, please try rephrasing.\n\nOr contact us directly:\nEmail: Bernard.dodoo@yahoo.com | perfectpagefreightlogistics@gmail.com\nPhone: +233 24 535 9395';
     }
     
     function addQuickReplies() {

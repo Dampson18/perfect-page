@@ -29,7 +29,8 @@ Professional freight forwarding website for Perfect Page Freight Logistics, base
 Live at: [vercel.app URL will auto-generate]
 
 ## Contact
-📧 info@perfectpagefreight.com
+📧 Bernard.dodoo@yahoo.com
+📧 perfectpagefreightlogistics@gmail.com
 📞 +233 24 535 9395
 📍 Accra, Ghana
 
