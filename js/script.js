@@ -478,14 +478,21 @@ document.addEventListener('DOMContentLoaded', function() {
     // 4. COUNTER ANIMATION
     // ========================================
     
-    const statNumbers = document.querySelectorAll('.stat-number');
+    const statNumbers = document.querySelectorAll('.stat-number, .stats-row .stat .number');
+
+    function formatStat(element, value) {
+        const label = element.parentElement.querySelector('.label, .stat-label');
+        const suffix = label && label.textContent.toLowerCase().includes('satisfaction') ? '%' : '+';
+        return `${value.toLocaleString()}${suffix}`;
+    }
     
     if ('IntersectionObserver' in window) {
         const counterObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const target = entry.target;
-                    const countTo = parseInt(target.getAttribute('data-count'));
+                    const countTo = Number(target.getAttribute('data-count'));
+                    if (!Number.isFinite(countTo)) return;
                     animateCounter(target, countTo);
                     counterObserver.unobserve(target);
                 }
@@ -497,8 +504,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     } else {
         statNumbers.forEach(stat => {
-            const countTo = parseInt(stat.getAttribute('data-count'));
-            stat.textContent = `${countTo.toLocaleString()}+`;
+            const countTo = Number(stat.getAttribute('data-count'));
+            if (Number.isFinite(countTo)) stat.textContent = formatStat(stat, countTo);
         });
     }
     
@@ -518,7 +525,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 clearInterval(timer);
             }
             
-            element.textContent = `${current.toLocaleString()}+`;
+            element.textContent = formatStat(element, current);
         }, 16);
     }
     

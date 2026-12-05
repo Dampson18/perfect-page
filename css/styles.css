@@ -4269,8 +4269,8 @@ img, video { max-width:100%; }
 .media-shine:hover::after { transform:translateX(80%) rotate(18deg); }
 
 body.dark-mode {
-    --white:#101B25; --off-white:#172A38; --gray-50:#13202A; --gray-100:#1B2C38;
-    --gray-200:#314552; --gray-800:#E5EEF0; --gray-700:#CBDADF; --gray-600:#ADC0C5;
+    --white:#F3FAFA; --primary-dark:#F3FAFA; --off-white:#172A38; --gray-50:#13202A; --gray-100:#1B2C38;
+    --gray-200:#314552; --gray-800:#E5EEF0; --gray-700:#CBDADF; --gray-600:#ADC0C5; --gray-500:#B9CBCF;
     background:radial-gradient(circle at 10% 10%,rgba(14,165,164,.12),transparent 25rem),linear-gradient(145deg,#091520,#102938) !important;
     color:#DDE9EB;
 }
@@ -4284,12 +4284,23 @@ body.dark-mode .feature-card,body.dark-mode .process-card,body.dark-mode .compli
 body.dark-mode .fleet-card,body.dark-mode .mission-card,body.dark-mode .resource-card,
 body.dark-mode .service-feature,body.dark-mode .service-card,body.dark-mode .gallery-item,
 body.dark-mode .testimonial-card,body.dark-mode .quote-feature,body.dark-mode .tracking-card,
-body.dark-mode .contact-ops-card { background:#132635 !important; border-color:rgba(153,246,228,.12)!important; }
-body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode h4 { color:#F3FAFA; }
-body.dark-mode p,body.dark-mode .section-description,body.dark-mode .service-card p { color:#B9CBCF; }
+body.dark-mode .contact-ops-card,body.dark-mode .team-member,body.dark-mode .quote-form,
+body.dark-mode .contact-form-wrapper,body.dark-mode .contact-info-item,body.dark-mode .success-message,
+body.dark-mode .faq-item,body.dark-mode .faq-question,body.dark-mode .faq-answer,
+body.dark-mode .freight-calculator,body.dark-mode .tracking-result { background:#132635 !important; border-color:rgba(153,246,228,.12)!important; }
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode h4 { color:#F3FAFA !important; }
+body.dark-mode p,body.dark-mode li,body.dark-mode label,body.dark-mode .section-description,
+body.dark-mode .service-card p,body.dark-mode .stat-label,body.dark-mode .stats-row .label { color:#B9CBCF !important; }
+body.dark-mode [style*="color: var(--primary-dark)"],
+body.dark-mode [style*="color:var(--primary-dark)"] { color:#F3FAFA !important; }
+body.dark-mode [style*="background: var(--white)"],
+body.dark-mode [style*="background:var(--white)"],
+body.dark-mode [style*="background: var(--off-white)"],
+body.dark-mode [style*="background:var(--off-white)"] { background:#132635 !important; }
 body.dark-mode .process-section,body.dark-mode section[style*="background: var(--off-white)"],
 body.dark-mode section[style*="background: var(--white)"] { background:linear-gradient(135deg,#102330,#17313D)!important; }
 body.dark-mode .chatbot-window,body.dark-mode .tracking-box { background:#11232F; }
+body.dark-mode .stats-row .stat .number { color:#F3FAFA !important; }
 
 @media (max-width:1024px) {
     .nav-actions { gap:8px; }
